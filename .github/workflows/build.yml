@@ -1,0 +1,33 @@
+name: Build Fabric mod
+
+on:
+  push:
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # Uses Gradle's official action to run the build - it installs
+      # Gradle itself, so no gradlew wrapper binary needs to be committed
+      # to the repo.
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build mod jar
+        run: gradle build --stacktrace
+
+      - name: Upload built jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamperfboost-jar
+          path: build/libs/*.jar

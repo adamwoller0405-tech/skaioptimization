@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "streamperfboost",
+  "version": "${version}",
+  "name": "Stream Perf Boost",
+  "description": "Zero-config client-side performance tuning built for low-thread-count CPUs streaming with OBS/TikTok Live Studio alongside FastClient. Clamps only the settings that actually cost frametime/CPU headroom; never touches settings you've deliberately raised on purpose beyond the safety ceiling. Press F8 in-game to toggle Streaming Mode.",
+  "authors": ["you"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.streamperfboost.mod.StreamPerfBoost"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "*",
+    "java": ">=21"
+  }
+}
